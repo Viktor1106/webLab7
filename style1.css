@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+div,
+p,
+h1 {
+    overflow-wrap: break-word;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+li {
+    margin-left: 25px;
+}
+
+ol {
+    list-style-position: inside;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    background-color: rgb(130, 108, 108);
+    padding: 25px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titleText {
+    background-color: aquamarine;
+    padding: 10px;
+    text-align: end;
+    width: 500px;
+    max-width: 100%;
+}
+
+.mainBody {
+    display: flex;
+    flex: 1;
+}
+
+.navigation {
+    background-color: rgb(255, 212, 212);
+    flex: 0 0 200px;
+}
+
+.navigation ul {
+    margin: 15px;
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.breakingPost {
+    background-color: rgb(208, 208, 221);
+    padding: 10px;
+}
+
+.content {
+    display: flex;
+    flex: 1;
+}
+
+.article {
+    flex: 2;
+    padding: 15px;
+}
+
+.helperContent {
+    flex: 1;
+    background-color: rgb(245, 201, 201);
+    padding: 15px;
+}
+
+footer {
+    display: flex;
+    background-color: rgb(130, 108, 108);
+    padding: 25px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .motto {
+    background-color: chocolate;
+    text-align: end;
+    width: 500px;
+    max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .titleText {
+        text-align: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .mainBody {
+        flex-direction: column;
+    }
+
+    .navigation {
+        flex: auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navigation ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+    }
+
+    .navigation li {
+        margin: 5px 10px;
+        margin-left: 0;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .article {
+        border-bottom: 1px solid #ccc;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    footer .motto {
+        text-align: center;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    footer p {
+        order: -1;
+    }
+}
+
+/* Додаємо позиціонування батьківському блоку, щоб workArea позиціонувався відносно нього */
+.article {
+    position: relative;
+}
+
+/* Приховуємо таблицю за замовчуванням */
+#resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    display: none;
+    background-color: #fff;
+}
+
+#resultsTable th,
+#resultsTable td {
+    border: 1px solid #ccc;
+    padding: 5px;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* Кнопка Play */
+#btnPlay {
+    padding: 10px 20px;
+    margin: 10px 0;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    font-size: 16px;
+}
+
+/* Робоче поле для анімації (Work) */
+#workArea {
+    display: none;
+    /* Приховано за замовчуванням */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Заповнює повністю блок 4 */
+    height: 100%;
+    background-color: white;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Область керування (Controls) */
+#controlsArea {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    /* Висота controls */
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Область анімації (Anim) */
+#animArea {
+    position: absolute;
+    bottom: 0;
+    /* Притиснута до низу */
+    left: 5px;
+    /* (Wmax - 10px) / 2 відступів, або просто відступ зліва */
+    width: calc(100% - 10px);
+    /* Wmax - 10px */
+    height: calc(100% - 50px);
+    /* Hmax - 50px */
+    background-image: url('texture.png');
+    background-repeat: repeat;
+    /* Щоб текстура замощувала весь фон */
+    /* Зелена рамка 5px */
+    box-sizing: border-box;
+    overflow: hidden;
+    /* Фон задається через JS текстурою */
+}
+
+
+
+/* Квадрат анімації */
+#animSquare {
+    width: 10px;
+    /* Сторона 10px */
+    height: 10px;
+    background-color: blue;
+    /* Синій колір */
+    position: absolute;
+    display: none;
+}
+
+/* Стилі для повідомлень логу */
+#msgLog {
+    font-size: 12px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
+    font-family: monospace;
+}
+
+#buttonsGroup button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
